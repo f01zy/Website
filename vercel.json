@@ -1,9 +1,3 @@
 {
-  "version": 2,
-  "builds": [
-    { "src": "src/server/server.js", "use": "@vercel/bun" }
-  ],
-  "routes": [
-    { "src": "/(.*)", "dest": "src/server/server.js" }
-  ]
+  "bunVersion": "1.4.x"
 }
