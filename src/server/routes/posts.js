@@ -13,11 +13,9 @@ export const handle_posts = async (req, method, pathname) => {
       if (!password || password !== config.ADMIN_PASSWORD) {
         return json_response({ error: "The passwords don't match" }, 403);
       }
-
       if (!title || !preview || !content) {
         return json_response({ error: "All fields are required" }, 400);
       }
-
       if (title.length > 150 || preview.length > 500 || content.length > 50000) {
         return json_response({ error: "Content length limit exceeded" }, 400);
       }
@@ -27,11 +25,10 @@ export const handle_posts = async (req, method, pathname) => {
         .replace(/[^a-z0-9а-яё\s]/g, "")
         .replace(/\s+/g, "-");
 
-      const query = db.prepare(`
-        INSERT INTO posts (title, slug, preview, content, tags) 
-        VALUES (?, ?, ?, ?, ?)
-      `);
-      query.run(title, slug, preview, content, tags);
+      await db.execute({
+        sql: `INSERT INTO posts (title, slug, preview, content, tags) VALUES (?, ?, ?, ?, ?)`,
+        args: [title, slug, preview, content, tags],
+      });
 
       return json_response({ success: true }, 201);
     } catch (err) {
@@ -41,13 +38,17 @@ export const handle_posts = async (req, method, pathname) => {
   }
 
   if (pathname === "/api/posts" && method === "GET") {
-    const posts = db.prepare("SELECT title, slug, preview, tags, created_at FROM posts ORDER BY created_at DESC").all();
-    return json_response(posts);
+    const result = await db.execute("SELECT title, slug, preview, tags, created_at FROM posts ORDER BY created_at DESC");
+    return json_response(result.rows);
   }
 
   if (pathname.startsWith("/api/posts/") && method === "GET") {
     const slug = pathname.replace("/api/posts/", "");
-    const post = db.prepare("SELECT * FROM posts WHERE slug = ?").get(slug);
+    const result = await db.execute({
+      sql: "SELECT * FROM posts WHERE slug = ?",
+      args: [slug],
+    });
+    const post = result.rows[0];
     if (!post) return json_response({ error: "Post not found" }, 404);
     return json_response(post);
   }

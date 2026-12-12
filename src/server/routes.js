@@ -10,15 +10,12 @@ export const handle_api = async (req, url) => {
   if (pathname === "/api/activity") {
     return await handle_activity(req, method);
   }
-
   if (pathname === "/api/upload") {
     return await handle_upload(req, method);
   }
-
   if (pathname === "/api/posts" || pathname.startsWith("/api/posts/")) {
     return await handle_posts(req, method, pathname);
   }
-
   if (pathname === "/api/projects") {
     return await handle_projects(req, method);
   }
