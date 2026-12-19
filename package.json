@@ -5,5 +5,5 @@
   "repository": "github:f01zy/website",
   "version": "1.0.0",
   "main": "./api/server.js",
-  "type": "module",
+  "type": "module"
 }
