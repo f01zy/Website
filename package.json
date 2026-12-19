@@ -4,11 +4,11 @@
   "homepage": "https://f01zy.xyz/",
   "repository": "github:f01zy/website",
   "version": "1.0.0",
-  "main": "src/server/server.js",
+  "main": "./api/server.js",
   "type": "module",
   "scripts": {
-    "start": "bun run src/server/server.js",
-    "dev": "bun --watch src/server/server.js"
+    "start": "bun run ./api/server.js",
+    "dev": "bun --watch ./api/server.js"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0"
