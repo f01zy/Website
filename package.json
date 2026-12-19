@@ -9,5 +9,5 @@
   "scripts": {
     "start": "bun run ./api/server.js",
     "dev": "bun --watch ./api/server.js"
-  },
+  }
 }
