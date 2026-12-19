@@ -1,4 +1,4 @@
-import { handle_api } from "./routes.js";
+import { handle_api } from "./api/routes.js";
 
 Bun.serve({
   async fetch(req) {
