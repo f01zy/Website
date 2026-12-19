@@ -25,11 +25,7 @@ export const handle_posts = async (req, method, pathname) => {
         .replace(/[^a-z0-9а-яё\s]/g, "")
         .replace(/\s+/g, "-");
 
-      await db_query({
-        sql: `INSERT INTO posts (title, slug, preview, content, tags) VALUES (?, ?, ?, ?, ?)`,
-        args: [title, slug, preview, content, tags],
-      });
-
+      await db_query(`INSERT INTO posts (title, slug, preview, content, tags) VALUES (?, ?, ?, ?, ?)`, [title, slug, preview, content, tags]);
       return json_response({ success: true }, 201);
     } catch (err) {
       console.error(err);
@@ -44,10 +40,7 @@ export const handle_posts = async (req, method, pathname) => {
 
   if (pathname.startsWith("/api/posts/") && method === "GET") {
     const slug = pathname.replace("/api/posts/", "");
-    const result = await db_query({
-      sql: "SELECT * FROM posts WHERE slug = ?",
-      args: [slug],
-    });
+    const result = await db_query("SELECT * FROM posts WHERE slug = ?", [slug]);
     const post = result.rows[0];
     if (!post) return json_response({ error: "Post not found" }, 404);
     return json_response(post);
