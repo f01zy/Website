@@ -4,6 +4,12 @@
   "homepage": "https://f01zy.xyz/",
   "repository": "github:f01zy/website",
   "version": "1.0.0",
-  "main": "./api/server.js",
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "start": "bun run ./api/server.js",
+    "dev": "bun --watch ./api/server.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0"
+  }
 }
