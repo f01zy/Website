@@ -1,4 +1,4 @@
-import { config, db, json_response } from "../config.js";
+import { config, db_query, json_response } from "../config.js";
 
 export const handle_posts = async (req, method, pathname) => {
   if (pathname === "/api/posts" && method === "POST") {
@@ -25,7 +25,7 @@ export const handle_posts = async (req, method, pathname) => {
         .replace(/[^a-z0-9а-яё\s]/g, "")
         .replace(/\s+/g, "-");
 
-      await db.execute({
+      await db_query({
         sql: `INSERT INTO posts (title, slug, preview, content, tags) VALUES (?, ?, ?, ?, ?)`,
         args: [title, slug, preview, content, tags],
       });
@@ -38,13 +38,13 @@ export const handle_posts = async (req, method, pathname) => {
   }
 
   if (pathname === "/api/posts" && method === "GET") {
-    const result = await db.execute("SELECT title, slug, preview, tags, created_at FROM posts ORDER BY created_at DESC");
+    const result = await db_query("SELECT title, slug, preview, tags, created_at FROM posts ORDER BY created_at DESC");
     return json_response(result.rows);
   }
 
   if (pathname.startsWith("/api/posts/") && method === "GET") {
     const slug = pathname.replace("/api/posts/", "");
-    const result = await db.execute({
+    const result = await db_query({
       sql: "SELECT * FROM posts WHERE slug = ?",
       args: [slug],
     });
