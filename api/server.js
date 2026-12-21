@@ -1,14 +1,27 @@
+import { join } from "path";
+import { config } from "./config.js";
 import { handle_api } from "./routes.js";
-const prefix = "/api/server";
 
-export default {
+Bun.serve({
+  host: "0.0.0.0",
+  port: config.PORT,
+
   async fetch(req) {
     const url = new URL(req.url);
-    if (url.pathname.startsWith(prefix)) {
-      url.pathname = url.pathname.slice(prefix.length) || "/";
-    }
     const response = await handle_api(req, url);
     if (response) return response;
-    return new Response("Not found", { status: 404 });
+
+    const pathname = decodeURIComponent(url.pathname);
+    const sub_path = pathname.replace(/\.\.\//g, "");
+    const file_path = join(config.ROOT_DIR, sub_path);
+    const file = Bun.file(file_path);
+
+    if (pathname !== "/" && (await file.exists())) {
+      return new Response(file);
+    }
+
+    return new Response(Bun.file(join(config.ROOT_DIR, "client", "index.html")));
   },
-};
+});
+
+console.log(`Server running at ${config.PORT} port`);
