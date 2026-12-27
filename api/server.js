@@ -3,7 +3,7 @@ import { config } from "./config.js";
 import { handle_api } from "./routes.js";
 
 Bun.serve({
-  host: "0.0.0.0",
+  host: "127.0.0.1",
   port: config.PORT,
 
   async fetch(req) {
